@@ -1,0 +1,55 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>در حال انتقال...</title>
+    <style>
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <h1>در حال انتقال به لینک مورد نظر...</h1>
+    <div class="loader"></div>
+    <p id="message">لطفاً صبر کنید</p>
+
+    <script>
+        // گرفتن پارامتر url از آدرس
+        const urlParams = new URLSearchParams(window.location.search);
+        const targetUrl = urlParams.get('url');
+
+        if (targetUrl) {
+            // نمایش لینک
+            document.getElementById('message').textContent = `انتقال به: ${targetUrl}`;
+            
+            // redirect بعد از 2 ثانیه
+            setTimeout(() => {
+                window.location.href = targetUrl;
+            }, 2000);
+        } else {
+            document.getElementById('message').innerHTML = 
+                'لینکی مشخص نشده!<br>مثال استفاده: <code>?url=https://google.com</code>';
+        }
+    </script>
+</body>
+</html>
